@@ -1,0 +1,12 @@
+# 库管理配置
+[soldeer]
+remappings_generate = true
+remappings_regenerate = false
+remappings_version = true
+remappings_prefix = "@"
+remappings_location = "config"
+
+# 库版本
+[dependencies]
+forge-std = "1.16.1"
+"@openzeppelin-contracts" = "5.6.1"

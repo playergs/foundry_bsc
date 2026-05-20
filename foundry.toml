@@ -1,0 +1,45 @@
+[profile.default]
+
+# solc 版本指定
+solc_version = "0.8.35"
+
+# 基础目录
+src = "src"
+out = "out"
+
+# 库路径
+libs = ["dependencies"]
+
+# 优化
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+# 重定向
+remappings = [
+    "@openzeppelin/=dependencies/@openzeppelin-contracts-5.6.1/",
+    "forge-std/=dependencies/forge-std-1.16.1/src/",
+]
+
+# 文件权限
+fs_permissions = [{ access = "read", path = "./deployment.json" }]
+
+# Gas 报告
+gas_reports = ["Counter", "Token"]
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = true
+int_types = "long"
+multiline_func_header = "params_first"
+quote_style = "double"
+number_underscore = "thousands"
+single_line_statement_blocks = "preserve"
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+bsc_test = "${BSC_TEST_RPC_URL}"
+location = "${LOCATION_RPC_URL}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

@@ -223,3 +223,129 @@ cast call 0xa1Fab2f1E17B67865ee6d38087E483F877a30DB0 "allowance(address, address
 output:
 3000000000000000000
 --------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+12. 新合约，添加了Burnable，Capped
+forge script script/MyTokenV2.s.sol --broadcast --rpc-url bsc_test
+
+output:
+==========================
+
+Chain 97
+
+Estimated gas price: 0.1 gwei
+
+Estimated total gas used for script: 961719
+
+Estimated amount required: 0.0000961719 BNB
+
+==========================
+
+##### bsc-testnet
+✅  [Success] Hash: 0x26476c6580ed5c2b32b0012fb4509cea1172d720ac6db7079643e8e3fcb1aea8
+Contract Address: 0x09bC435f69979c51a31B4ca58702775aED032577
+Block: 108691806
+Paid: 0.0000739784 BNB (739784 gas * 0.1 gwei)
+
+✅ Sequence #1 on bsc-testnet | Total Paid: 0.0000739784 BNB (739784 gas * avg 0.1 gwei)
+                                                                                                                                                            
+
+==========================
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+13. burn 一半
+cast send 0x09bC435f69979c51a31B4ca58702775aED032577 "burn(uint256)" 10000000000000000000 --rpc-url bsc_test --private-key $PRIVATE_KEY
+
+output:
+blockHash            0x48e4930013543fcef3d5ea0d30b979a5fc6c4d1abd22d1667f0497d28f17736e
+blockNumber          108691970
+contractAddress      
+cumulativeGasUsed    33589
+effectiveGasPrice    100000617
+from                 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2
+gasUsed              33589
+logs                 [{"address":"0x09bc435f69979c51a31b4ca58702775aed032577","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2","0x0000000000000000000000000000000000000000000000000000000000000000"],"data":"0x0000000000000000000000000000000000000000000000008ac7230489e80000","blockHash":"0x48e4930013543fcef3d5ea0d30b979a5fc6c4d1abd22d1667f0497d28f17736e","blockNumber":"0x67a8202","blockTimestamp":"0x6a0ecb4a","transactionHash":"0xab69e6dd8ff33ae3ed36213fb319450a4521f5c06150ef32af825bd58b3415a9","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000020000400000000000000800000000000000004000000010000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000040000000000000000000000020000100000000000000000000000000000000000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0xab69e6dd8ff33ae3ed36213fb319450a4521f5c06150ef32af825bd58b3415a9
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x09bC435f69979c51a31B4ca58702775aED032577
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+14. 分别查询两个地址的Token（MTK）
+cast call 0x09bC435f69979c51a31B4ca58702775aED032577 "balanceOf(address)(uint256)" 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2 --rpc-url bsc_test
+cast call 0x09bC435f69979c51a31B4ca58702775aED032577 "balanceOf(address)(uint256)" 0xaABC3B3d25655834bb6F16f3b5dDEA96dDcea4f1 --rpc-url bsc_test
+
+output:
+10000000000000000000
+0
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+15. mint 未超出上限的Token（MTK）
+cast send 0x09bC435f69979c51a31B4ca58702775aED032577 "mint(address, uint256)" 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2 10000000000000000000 --rpc-url bsc_test --private-key $PRIVATE_KEY
+
+output:
+blockHash            0x5ce8f07bfb573be6150fc42fac94229ee68acbfe5bf7be4579cc80c0dc50adef
+blockNumber          108692514
+contractAddress      
+cumulativeGasUsed    219259
+effectiveGasPrice    100000000
+from                 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2
+gasUsed              36216
+logs                 [{"address":"0x09bc435f69979c51a31b4ca58702775aed032577","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x0000000000000000000000000000000000000000000000000000000000000000","0x000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2"],"data":"0x0000000000000000000000000000000000000000000000008ac7230489e80000","blockHash":"0x5ce8f07bfb573be6150fc42fac94229ee68acbfe5bf7be4579cc80c0dc50adef","blockNumber":"0x67a8422","blockTimestamp":"0x6a0ecc3e","transactionHash":"0x6db99c3e9ee030debf20abe6e5cb297626e22c9f034aa49799a65b2c212a0e86","transactionIndex":"0x5","logIndex":"0x3","removed":false}]
+logsBloom            0x00000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000020000400000000000000800000000000000004000000010000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000040000000000000000000000020000100000000000000000000000000000000000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0x6db99c3e9ee030debf20abe6e5cb297626e22c9f034aa49799a65b2c212a0e86
+transactionIndex     5
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x09bC435f69979c51a31B4ca58702775aED032577
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+16. 分别查询两个地址的Token（MTK）
+cast call 0x09bC435f69979c51a31B4ca58702775aED032577 "balanceOf(address)(uint256)" 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2 --rpc-url bsc_test
+cast call 0x09bC435f69979c51a31B4ca58702775aED032577 "balanceOf(address)(uint256)" 0xaABC3B3d25655834bb6F16f3b5dDEA96dDcea4f1 --rpc-url bsc_test
+
+output:
+20000000000000000000
+0
+--------------------------------------------------------
+
+
+--------------------------------------------------------
+17. mint 超出上限的Token（MTK）
+cast send 0x09bC435f69979c51a31B4ca58702775aED032577 "mint(address, uint256)" 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2 90000000000000000000 --rpc-url bsc_test --private-key $PRIVATE_KEY
+
+output:
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: 0x9e79f854000000000000000000000000000000000000000000000005f68e8131ecf800000000000000000000000000000000000000000000000000056bc75e2d63100000, data: "0x9e79f854000000000000000000000000000000000000000000000005f68e8131ecf800000000000000000000000000000000000000000000000000056bc75e2d63100000": ERC20ExceededCap(110000000000000000000 [1.1e20], 100000000000000000000 [1e20])
+--------------------------------------------------------

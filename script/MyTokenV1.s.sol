@@ -18,7 +18,7 @@ contract MyTokenV1Script is Script {
 
         vm.startBroadcast(pk);
 
-        myTokenV1 = new MyTokenV1(deployer, "MyToken", "MTK", 20);
+        myTokenV1 = new MyTokenV1(deployer, "MyToken", "MTK", 200000000);
 
         vm.stopBroadcast();
     }

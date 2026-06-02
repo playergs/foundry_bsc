@@ -6,7 +6,7 @@ import {Script} from "forge-std/Script.sol";
 
 import {MyAirDropV1} from "../src/MyAirDropV1.sol";
 
-contract MyAirDropScript is Script {
+contract MyAirDropV1Script is Script {
     MyAirDropV1 public myAirDrop;
 
     function setUp() public {}

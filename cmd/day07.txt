@@ -1,0 +1,136 @@
+--------------------------------------------------------
+user1:      0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2
+user2:      0xaABC3B3d25655834bb6F16f3b5dDEA96dDcea4f1
+ERC20合约:   0x7e810Efd92c72c39523d8680766B67300c5c74ab
+空投合约:    0xDc69a95113edF47C1131e687E7f5BcFbFB8EFA1f
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+1. 创建ERC20合约
+forge script script/MyTokenV1.s.sol --broadcast --rpc-url bsc_test
+
+output:
+==========================
+
+Chain 97
+
+Estimated gas price: 0.1 gwei
+
+Estimated total gas used for script: 658265
+
+Estimated amount required: 0.0000658265 BNB
+
+==========================
+
+##### bsc-testnet
+✅  [Success] Hash: 0x4b8b7efbd007b6ef1807466eaef814da75052a21b5071d00d2f6260f5bcd3b3a
+Contract Address: 0x7e810Efd92c72c39523d8680766B67300c5c74ab
+Block: 110949930
+Paid: 0.0000506358 BNB (506358 gas * 0.1 gwei)
+
+✅ Sequence #1 on bsc-testnet | Total Paid: 0.0000506358 BNB (506358 gas * avg 0.1 gwei)
+                                                                                                                                                    
+
+==========================
+
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+2. 创建AirDrop合约
+forge script script/MyAirDropV2.s.sol --broadcast --rpc-url bsc_test
+
+output:
+==========================
+
+Chain 97
+
+Estimated gas price: 0.1 gwei
+
+Estimated total gas used for script: 824512
+
+Estimated amount required: 0.0000824512 BNB
+
+==========================
+
+##### bsc-testnet
+✅  [Success] Hash: 0x5fb9936d399bc83b3aee83c54f8c48d9213eb5e3c3311c5589b6c3cbe06b8a45
+Contract Address: 0xDc69a95113edF47C1131e687E7f5BcFbFB8EFA1f
+Block: 110950109
+Paid: 0.000063424 BNB (634240 gas * 0.1 gwei)
+
+✅ Sequence #1 on bsc-testnet | Total Paid: 0.000063424 BNB (634240 gas * avg 0.1 gwei)
+                                                                                                                                                    
+
+==========================
+
+--------------------------------------------------------
+
+
+
+
+
+--------------------------------------------------------
+3. 在ERC20合约中 owner 授权 AirDrop合约 的Token额度
+cast send 0x7e810Efd92c72c39523d8680766B67300c5c74ab "approve(address, uint256)" 0xDc69a95113edF47C1131e687E7f5BcFbFB8EFA1f 200000000000000000000000000 --rpc-url bsc_test --private-key $PRIVATE_KEY
+
+output:
+
+blockHash            0xdd0e411dee97f3764e7047d13e2bc42dc554e7f6c639530669f0ba5d1041efed
+blockNumber          110950200
+contractAddress      
+cumulativeGasUsed    1033502
+effectiveGasPrice    100000000
+from                 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2
+gasUsed              45981
+logs                 [{"address":"0x7e810efd92c72c39523d8680766b67300c5c74ab","topics":["0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925","0x000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2","0x000000000000000000000000dc69a95113edf47c1131e687e7f5bcfbfb8efa1f"],"data":"0x000000000000000000000000000000000000000000a56fa5b99019a5c8000000","blockHash":"0xdd0e411dee97f3764e7047d13e2bc42dc554e7f6c639530669f0ba5d1041efed","blockNumber":"0x69cf738","blockTimestamp":"0x6a1e4cdd","transactionHash":"0x00310241fa66192d423d57bf80f87d45199f4a69882ee1118fdc66bd0a3d74c8","transactionIndex":"0xa","logIndex":"0x1f","removed":false}]
+logsBloom            0x00000000000000020004000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000400010000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0x00310241fa66192d423d57bf80f87d45199f4a69882ee1118fdc66bd0a3d74c8
+transactionIndex     10
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x7e810Efd92c72c39523d8680766B67300c5c74ab
+--------------------------------------------------------
+
+
+
+
+
+
+--------------------------------------------------------
+4. 空投给user1和user2 BNB
+
+cast send 0xDc69a95113edF47C1131e687E7f5BcFbFB8EFA1f "airDropBnb(address[], uint256[])" "[0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2, 0xaABC3B3d25655834bb6F16f3b5dDEA96dDcea4f1]" "[10000000000000000, 10000000000000000]" --rpc-url bsc_test --value 0.02ether --private-key $PRIVATE_KEY
+
+output:
+
+
+blockHash            0xb4b7b769f9a7ffad5212a78edfb6be0b20bbd5eaac3fabb91d7af5287009c7a2
+blockNumber          110950583
+contractAddress      
+cumulativeGasUsed    258404
+effectiveGasPrice    100000000
+from                 0xC2cf568cDA407BcAb136C3b39fA54da4FCaD1bf2
+gasUsed              47604
+logs                 [{"address":"0xdc69a95113edf47c1131e687e7f5bcfbfb8efa1f","topics":["0xe9afa026a3d99d88e70438f7300def87aa56b37066eae1d050b6f69754d9a405"],"data":"0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2000000000000000000000000000000000000000000000000002386f26fc10000","blockHash":"0xb4b7b769f9a7ffad5212a78edfb6be0b20bbd5eaac3fabb91d7af5287009c7a2","blockNumber":"0x69cf8b7","blockTimestamp":"0x6a1e4d8a","transactionHash":"0x1c01be4f09ecc8d8b0e5902945dc3fcdb99c6c9f5e7ded8189e8915a47d8d194","transactionIndex":"0x2","logIndex":"0x3","removed":false},{"address":"0xdc69a95113edf47c1131e687e7f5bcfbfb8efa1f","topics":["0xe9afa026a3d99d88e70438f7300def87aa56b37066eae1d050b6f69754d9a405"],"data":"0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000c2cf568cda407bcab136c3b39fa54da4fcad1bf2000000000000000000000000aabc3b3d25655834bb6f16f3b5ddea96ddcea4f1000000000000000000000000000000000000000000000000002386f26fc10000","blockHash":"0xb4b7b769f9a7ffad5212a78edfb6be0b20bbd5eaac3fabb91d7af5287009c7a2","blockNumber":"0x69cf8b7","blockTimestamp":"0x6a1e4d8a","transactionHash":"0x1c01be4f09ecc8d8b0e5902945dc3fcdb99c6c9f5e7ded8189e8915a47d8d194","transactionIndex":"0x2","logIndex":"0x4","removed":false}]
+logsBloom            0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000008000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002
+root                 
+status               1 (success)
+transactionHash      0x1c01be4f09ecc8d8b0e5902945dc3fcdb99c6c9f5e7ded8189e8915a47d8d194
+transactionIndex     2
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0xDc69a95113edF47C1131e687E7f5BcFbFB8EFA1f
+
+--------------------------------------------------------
